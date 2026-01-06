@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/message_service.dart';
 import '../models/message_model.dart';
+import '../models/era_model.dart';
 
 class HistoryPanel extends StatelessWidget {
   final MessageService messageService;
@@ -108,7 +109,63 @@ class HistoryPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(message.originalText, style: const TextStyle(fontSize: 13)),
+          
+          // Show original message
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.grey.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Original:',
+                  style: TextStyle(fontSize: 10, color: Colors.grey[500], fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(message.originalText, style: const TextStyle(fontSize: 13)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          
+          // Show encoded/formatted message
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: _getEraColor(message.era).withOpacity(0.1),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: _getEraColor(message.era).withOpacity(0.3)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'As ${message.era.name}:',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: _getEraColor(message.era),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  message.encodedText,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontFamily: message.era.id == 'telegraph' || message.era.id == 'arpanet' 
+                        ? 'monospace' 
+                        : null,
+                    color: Colors.white,
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -122,6 +179,21 @@ class HistoryPanel extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Color _getEraColor(Era era) {
+    switch (era.color) {
+      case EraColor.amber:
+        return Colors.amber;
+      case EraColor.green:
+        return Colors.green;
+      case EraColor.blue:
+        return Colors.blue;
+      case EraColor.purple:
+        return Colors.purple;
+      case EraColor.pink:
+        return Colors.pink;
+    }
   }
 
   Widget _buildStat(IconData icon, String text) {

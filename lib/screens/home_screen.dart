@@ -105,48 +105,51 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         margin: const EdgeInsets.all(16),
                         child: selectedEra == null
                             ? _buildWelcomeScreen()
-                            : Column(
-                                children: [
-                                  // Message Composer
-                                  MessageComposer(
-                                    era: selectedEra!,
-                                    messageService: messageService,
-                                    networkService: networkService,
-                                    encryptionService: encryptionService,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  
-                                  // Dynamic Views
-                                  Expanded(
-                                    child: Row(
-                                      children: [
-                                        if (showNetworkView)
-                                          Expanded(
-                                            flex: 2,
-                                            child: NetworkVisualizer(
-                                              networkService: networkService,
-                                              animationController: _networkAnimationController,
-                                            ),
-                                          ),
-                                        if (showNetworkView && showEncryptionView)
-                                          const SizedBox(width: 16),
-                                        if (showEncryptionView)
-                                          Expanded(
-                                            child: EncryptionPanel(
-                                              encryptionService: encryptionService,
-                                              era: selectedEra!,
-                                            ),
-                                          ),
-                                        if (!showNetworkView && !showEncryptionView && showHistoryView)
-                                          Expanded(
-                                            child: HistoryPanel(
-                                              messageService: messageService,
-                                            ),
-                                          ),
-                                      ],
+                            : SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    // Message Composer
+                                    MessageComposer(
+                                      era: selectedEra!,
+                                      messageService: messageService,
+                                      networkService: networkService,
+                                      encryptionService: encryptionService,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 16),
+                                    
+                                    // Dynamic Views with fixed height
+                                    SizedBox(
+                                      height: 600, // Fixed height for visualization panels
+                                      child: Row(
+                                        children: [
+                                          if (showNetworkView)
+                                            Expanded(
+                                              flex: 2,
+                                              child: NetworkVisualizer(
+                                                networkService: networkService,
+                                                animationController: _networkAnimationController,
+                                              ),
+                                            ),
+                                          if (showNetworkView && showEncryptionView)
+                                            const SizedBox(width: 16),
+                                          if (showEncryptionView)
+                                            Expanded(
+                                              child: EncryptionPanel(
+                                                encryptionService: encryptionService,
+                                                era: selectedEra!,
+                                              ),
+                                            ),
+                                          if (!showNetworkView && !showEncryptionView && showHistoryView)
+                                            Expanded(
+                                              child: HistoryPanel(
+                                                messageService: messageService,
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                       ),
                     ),
@@ -358,66 +361,70 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildWelcomeScreen() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  Colors.purple.withOpacity(0.3),
-                  Colors.pink.withOpacity(0.3),
-                ],
+    return SingleChildScrollView(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(height: 40),
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.purple.withOpacity(0.3),
+                    Colors.pink.withOpacity(0.3),
+                  ],
+                ),
+              ),
+              child: const Icon(
+                Icons.send,
+                size: 80,
+                color: Colors.white,
               ),
             ),
-            child: const Icon(
-              Icons.send,
-              size: 80,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            'Select a Communication Era',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Experience how technology transformed human connection',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[400],
-            ),
-          ),
-          const SizedBox(height: 32),
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              _buildFeatureCard(
-                'Real Network Protocols',
-                Icons.router,
-                'Simulate actual routing, latency, and packet switching',
+            const SizedBox(height: 24),
+            const Text(
+              'Select a Communication Era',
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
               ),
-              _buildFeatureCard(
-                'Encryption Evolution',
-                Icons.security,
-                'From Caesar cipher to modern end-to-end encryption',
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Experience how technology transformed human connection',
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[400],
               ),
-              _buildFeatureCard(
-                'Historical Accuracy',
-                Icons.history_edu,
-                'Authentic Morse code, rotary dialing, and more',
-              ),
-            ],
-          ),
-        ],
+            ),
+            const SizedBox(height: 32),
+            Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                _buildFeatureCard(
+                  'Real Network Protocols',
+                  Icons.router,
+                  'Simulate actual routing, latency, and packet switching',
+                ),
+                _buildFeatureCard(
+                  'Encryption Evolution',
+                  Icons.security,
+                  'From Caesar cipher to modern end-to-end encryption',
+                ),
+                _buildFeatureCard(
+                  'Historical Accuracy',
+                  Icons.history_edu,
+                  'Authentic Morse code, rotary dialing, and more',
+                ),
+              ],
+            ),
+            const SizedBox(height: 40),
+          ],
+        ),
       ),
     );
   }

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 import '../models/era_model.dart';
 import '../models/message_model.dart';
 import '../services/message_service.dart';
 import '../services/network_service.dart';
 import '../services/encryption_service.dart';
+import '../widgets/message_transformer.dart';
 
 class MessageComposer extends StatefulWidget {
   final Era era;
@@ -255,6 +257,15 @@ class _MessageComposerState extends State<MessageComposer> {
               ),
             ],
           ),
+          const SizedBox(height: 16),
+          
+          // Live Preview - Shows how message looks in selected era
+          MessageTransformerWidget(
+            originalMessage: _controller.text,
+            era: widget.era,
+            messageService: widget.messageService,
+          ),
+          
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
